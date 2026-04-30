@@ -58,7 +58,7 @@ The script installs these with Homebrew where appropriate:
 | CMake | Builds `telescope-fzf-native.nvim`. |
 | ripgrep | Powers Telescope live grep (`<leader>fg`). |
 | fd | Speeds up Telescope file finding. |
-| Node.js/npm | Required by Mason packages for TypeScript, HTML, CSS, and Pyright language servers. |
+| Node.js/npm | Required by Mason packages for TypeScript, HTML, CSS, and Pyright language servers, and by `markdown-preview.nvim` for its preview app. |
 | Python | Useful for Python tooling and Mason-managed Python packages. |
 | tree-sitter | Helpful for parser workflows alongside `nvim-treesitter`. |
 | Nerd Font | Required for `nvim-web-devicons` icons to render correctly in your terminal. |
@@ -87,6 +87,12 @@ If the headless sync does not finish during bootstrap, open Neovim and run:
 ```vim
 :Lazy sync
 :Mason
+```
+
+Markdown preview is provided by `markdown-preview.nvim`. Open a Markdown file and run:
+
+```vim
+:MarkdownPreview
 ```
 
 ## Manual Install

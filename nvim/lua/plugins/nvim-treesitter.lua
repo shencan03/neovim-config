@@ -23,7 +23,10 @@ return {
     })
 
     -- Highlight + indent
+    local treesitter_group = vim.api.nvim_create_augroup("UserTreesitter", { clear = true })
+
     vim.api.nvim_create_autocmd("FileType", {
+      group = treesitter_group,
       pattern = {
         "markdown",
         "lua",
