@@ -5,6 +5,11 @@ vim.opt.tabstop = indent_size
 vim.opt.softtabstop = indent_size
 vim.opt.shiftwidth = indent_size
 
+local undo_dir = vim.fn.stdpath("state") .. "/undo"
+vim.fn.mkdir(undo_dir, "p")
+vim.opt.undodir = undo_dir .. "//"
+vim.opt.undofile = true
+
 local indent_group = vim.api.nvim_create_augroup("UserIndentation", { clear = true })
 
 local function apply_indent_options(buf)

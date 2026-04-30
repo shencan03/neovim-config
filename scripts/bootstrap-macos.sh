@@ -85,6 +85,7 @@ brew_formulae=(
   fd
   cmake
   node
+  yarn
   python
   tree-sitter
 )

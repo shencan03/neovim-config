@@ -22,7 +22,8 @@ return {
       "python",
     })
 
-    -- Highlight + indent
+    -- Highlighting is provided by Neovim core. Indentation stays with
+    -- Neovim's filetype indent scripts so indentexpr and indentkeys agree.
     local treesitter_group = vim.api.nvim_create_augroup("UserTreesitter", { clear = true })
 
     vim.api.nvim_create_autocmd("FileType", {
@@ -37,11 +38,7 @@ return {
         "python",
       },
       callback = function()
-        -- Highlighting is provided by Neovim core
         pcall(vim.treesitter.start)
-
-        -- Indentation is provided by nvim-treesitter
-        vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
       end,
     })
   end,
